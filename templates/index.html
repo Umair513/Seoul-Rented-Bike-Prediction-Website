@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ===========================
+         META TAGS
+    ============================ -->
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Predict Seoul City Bike Rental Demand using Machine Learning powered by XGBoost Regressor."
+    />
+
+    <meta
+      name="keywords"
+      content="Machine Learning, Flask, XGBoost, Seoul Bike Prediction, AI, Data Science"
+    />
+
+    <meta name="author" content="Umair Ahmed" />
+
+    <title>Seoul Bike Rental Prediction | Machine Learning</title>
+
+    <!-- ===========================
+         FAVICON
+    ============================ -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/favicon.png') }}"
+    />
+
+    <!-- ===========================
+         GOOGLE FONTS
+    ============================ -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ===========================
+         BOOTSTRAP 5
+    ============================ -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- ===========================
+         BOOTSTRAP ICONS
+    ============================ -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- ===========================
+         FONT AWESOME
+    ============================ -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- ===========================
+         AOS (Animate On Scroll)
+    ============================ -->
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- ===========================
+         ANIMATE.CSS
+    ============================ -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- ===========================
+         CUSTOM CSS
+    ============================ -->
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- ==========================================
+                NAVIGATION BAR
+=========================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+      <div class="container">
+        <!-- Logo -->
+
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Logo"
+            class="logo"
+          />
+
+          <div class="ms-2">
+            <h5 class="brand-title mb-0">Seoul Bike</h5>
+
+            <small class="brand-subtitle"> Rental Predictor </small>
+          </div>
+        </a>
+
+        <!-- Mobile Menu Button -->
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">
+                <i class="fa-solid fa-house me-2"></i>
+                Home
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#about">
+                <i class="fa-solid fa-circle-info me-2"></i>
+                About
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#prediction">
+                <i class="fa-solid fa-chart-line me-2"></i>
+                Prediction
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#model">
+                <i class="fa-solid fa-brain me-2"></i>
+                Model
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">
+                <i class="fa-solid fa-envelope me-2"></i>
+                Contact
+              </a>
+            </li>
+          </ul>
+
+          <!-- Right Side -->
+
+          <div class="d-flex align-items-center">
+            <!-- GitHub -->
+
+            <a
+              href="https://github.com/"
+              target="_blank"
+              class="btn btn-outline-primary me-3"
+            >
+              <i class="fab fa-github me-2"></i>
+
+              GitHub
+            </a>
+
+            <!-- Prediction Button -->
+
+            <a href="#prediction" class="btn btn-primary custom-btn">
+              <i class="fa-solid fa-bicycle me-2"></i>
+
+              Start Prediction
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Spacer because navbar is fixed -->
+
+    <div style="height: 95px"></div>
+
+    <!-- ==========================================
+                HERO SECTION
+=========================================== -->
+
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- ===========================
+                    Left Side
+            ============================ -->
+
+          <div class="col-lg-6">
+            <span class="hero-badge">
+              <i class="fa-solid fa-bicycle"></i>
+
+              Machine Learning Project
+            </span>
+
+            <h1 class="hero-title mt-4">
+              Predict Seoul City
+
+              <span>Bike Rental Demand</span>
+
+              Using Artificial Intelligence
+            </h1>
+
+            <p class="hero-description">
+              Predict the number of rented bikes in Seoul City using real-time
+              weather conditions and calendar information. Powered by an XGBoost
+              Regressor model with
+              <strong>94.7% prediction accuracy.</strong>
+            </p>
+
+            <!-- Buttons -->
+
+            <div class="hero-buttons">
+              <a href="#prediction" class="btn btn-primary custom-btn me-3">
+                <i class="fa-solid fa-chart-line me-2"></i>
+
+                Start Prediction
+              </a>
+
+              <a href="#about" class="btn btn-outline-primary learn-btn">
+                Learn More
+              </a>
+            </div>
+
+            <!-- Statistics -->
+
+            <div class="row mt-5">
+              <div class="col-md-4">
+                <div class="hero-stat">
+                  <h2>94.7%</h2>
+
+                  <p>Model Accuracy</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="hero-stat">
+                  <h2>14+</h2>
+
+                  <p>Input Features</p>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="hero-stat">
+                  <h2>XGBoost</h2>
+
+                  <p>Regression Model</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===========================
+                    Right Side
+            ============================ -->
+
+          <div class="col-lg-6 text-center">
+            <img
+              src="{{ url_for('static', filename='images/hero.svg') }}"
+              class="img-fluid hero-image"
+              alt="Hero Illustration"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+            FLOATING INFORMATION CARDS
+=========================================== -->
+
+    <section class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-cloud-sun"></i>
+            </div>
+
+            <h4>Weather Based</h4>
+
+            <p>
+              Uses temperature, humidity, wind speed, visibility, rainfall and
+              snowfall.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h4>Machine Learning</h4>
+
+            <p>XGBoost Regressor trained on Seoul Bike Sharing dataset.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <h4>High Accuracy</h4>
+
+            <p>
+              Provides reliable bike rental demand prediction for decision
+              making.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+                ABOUT SECTION
+=========================================== -->
+
+    <section id="about" class="about-section">
+      <div class="container">
+        <!-- Section Heading -->
+
+        <div class="row mb-5">
+          <div class="col-lg-12 text-center">
+            <span class="section-tag"> ABOUT THE PROJECT </span>
+
+            <h2 class="section-title">Seoul Bike Rental Demand Prediction</h2>
+
+            <p class="section-subtitle">
+              A Machine Learning application that predicts the expected number
+              of rented bikes in Seoul City based on weather, seasonal, and
+              calendar information.
+            </p>
+          </div>
+        </div>
+
+        <div class="row align-items-center">
+          <!-- Left Side -->
+
+          <div class="col-lg-6">
+            <img
+              src="{{ url_for('static', filename='images/bike.png') }}"
+              class="img-fluid about-image"
+              alt="Bike"
+            />
+          </div>
+
+          <!-- Right Side -->
+
+          <div class="col-lg-6">
+            <h3 class="about-heading">
+              Smart Bike Rental Forecasting using Artificial Intelligence
+            </h3>
+
+            <p class="about-text">
+              This project leverages Machine Learning to estimate bike rental
+              demand by analyzing weather conditions, seasonal information,
+              holidays, and time-based features. The objective is to assist city
+              planners and bike rental services in anticipating demand and
+              optimizing bike availability throughout Seoul.
+            </p>
+
+            <!-- Feature List -->
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Predicts bike rental demand instantly </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Uses 14 weather and calendar features </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Powered by XGBoost Regressor </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Model accuracy of 94.7% </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Fast prediction in under one second </span>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="mt-4">
+              <a href="#prediction" class="btn btn-primary custom-btn me-3">
+                <i class="fa-solid fa-chart-line me-2"></i>
+
+                Try Prediction
+              </a>
+
+              <a href="#model" class="btn btn-outline-primary">
+                Learn About Model
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+            MODEL INFORMATION
+=========================================== -->
+
+    <section id="model" class="model-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="model-card">
+              <i class="fa-solid fa-brain"></i>
+
+              <h4>Algorithm</h4>
+
+              <p>XGBoost Regressor</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="model-card">
+              <i class="fa-solid fa-chart-column"></i>
+
+              <h4>Accuracy</h4>
+
+              <p>94.7%</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="model-card">
+              <i class="fa-solid fa-database"></i>
+
+              <h4>Dataset</h4>
+
+              <p>Seoul Bike Sharing</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="model-card">
+              <i class="fa-solid fa-clock"></i>
+
+              <h4>Prediction</h4>
+
+              <p>Real-Time</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+                PREDICTION SECTION
+=================================================== -->
+
+    <section id="prediction" class="prediction-section">
+      <div class="container">
+        <!-- Section Heading -->
+
+        <div class="row mb-5">
+          <div class="col-lg-12 text-center">
+            <span class="section-tag"> BIKE RENTAL PREDICTION </span>
+
+            <h2 class="section-title">Predict Bike Rental Demand</h2>
+
+            <p class="section-subtitle">
+              Enter the weather conditions and calendar information below. Our
+              Machine Learning model will estimate the expected number of rented
+              bikes in Seoul City.
+            </p>
+          </div>
+        </div>
+
+        <form action="/predict" method="POST">
+          <div class="row">
+            <!-- ==============================
+                WEATHER INFORMATION
+        ============================== -->
+
+            <div class="col-lg-4 mb-4">
+              <div class="prediction-card">
+                <h4>
+                  <i class="fa-solid fa-cloud-sun me-2"></i>
+                  Weather Information
+                </h4>
+
+                <hr />
+
+                <div class="mb-3">
+                  <label class="form-label">🌡 Temperature (°C)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="temperature"
+                    step="0.1"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">💧 Humidity (%)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="humidity"
+                    min="0"
+                    max="100"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">🌬 Wind Speed (m/s)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="wind_speed"
+                    step="0.1"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">👀 Visibility (10m)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="visibility"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- ==============================
+                ENVIRONMENT
+        ============================== -->
+
+            <div class="col-lg-4 mb-4">
+              <div class="prediction-card">
+                <h4>
+                  <i class="fa-solid fa-sun me-2"></i>
+                  Environment
+                </h4>
+
+                <hr />
+
+                <div class="mb-3">
+                  <label class="form-label">☀ Solar Radiation (MJ/m²)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="solar_radiation"
+                    step="0.01"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">🌧 Rainfall (mm)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="rainfall"
+                    step="0.1"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">❄ Snowfall (cm)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="snowfall"
+                    step="0.1"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">🕒 Hour</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="hour"
+                    min="0"
+                    max="23"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- ==============================
+                CALENDAR INFORMATION
+        ============================== -->
+
+            <div class="col-lg-4 mb-4">
+              <div class="prediction-card">
+                <h4>
+                  <i class="fa-solid fa-calendar-days me-2"></i>
+                  Calendar Information
+                </h4>
+
+                <hr />
+
+                <!-- Date -->
+
+                <div class="mb-3">
+                  <label class="form-label"> 📅 Select Date </label>
+
+                  <input
+                    type="date"
+                    id="selectedDate"
+                    name="date"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <!-- Hidden Fields
+
+                <input type="hidden" name="day" id="day" />
+                <input type="hidden" name="month" id="month" />
+                <input type="hidden" name="year" id="year" /> -->
+
+                <!-- Season -->
+
+                <div class="mb-3">
+                  <label class="form-label"> 🍂 Season </label>
+
+                  <select class="form-select" name="season" required>
+                    <option value="" disabled selected>Select Season</option>
+
+                    <option value="Spring">🌸 Spring</option>
+                    <option value="Summer">☀ Summer</option>
+                    <option value="Autumn">🍂 Autumn</option>
+                    <option value="Winter">❄ Winter</option>
+                  </select>
+                </div>
+
+                <!-- Holiday -->
+
+                <div class="mb-3">
+                  <label class="form-label"> 🎉 Holiday </label>
+
+                  <select class="form-select" name="holiday" required>
+                    <option value="" disabled selected>
+                      Select Holiday Status
+                    </option>
+
+                    <option value="No Holiday">No Holiday</option>
+
+                    <option value="Holiday">Holiday</option>
+                  </select>
+                </div>
+
+                <!-- Functioning Day -->
+
+                <div class="mb-4">
+                  <label class="form-label"> 🚲 Functioning Day </label>
+
+                  <select class="form-select" name="functioning_day" required>
+                    <option value="" disabled selected>Select Option</option>
+
+                    <option value="Yes">Yes</option>
+
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5">
+              <i class="fa-solid fa-bicycle me-2"></i>
+
+              Predict Bike Demand
+            </button>
+
+            <button
+              type="reset"
+              class="btn btn-outline-secondary btn-lg px-5 ms-3"
+            >
+              <i class="fa-solid fa-rotate"></i>
+
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- ==========================================
+                    FOOTER
+=========================================== -->
+
+    <footer id="contact" class="footer">
+      <div class="container">
+        <div class="row">
+          <!-- ===================================
+                    Project Info
+            ==================================== -->
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="footer-brand">
+              <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Logo"
+                class="footer-logo"
+              />
+
+              <h3>Seoul Bike Predictor</h3>
+            </div>
+
+            <p class="footer-text">
+              A Machine Learning powered web application that predicts Seoul
+              City bike rental demand using weather and calendar information
+              with the XGBoost Regression algorithm.
+            </p>
+
+            <div class="social-icons">
+              <a
+                href="https://github.com/Umair513"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="GitHub"
+              >
+                <i class="fab fa-github"></i>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/umair-ahmed-85878137a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="LinkedIn"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/923213450648"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="WhatsApp"
+              >
+                <i class="fab fa-whatsapp"></i>
+              </a>
+
+              <a
+                href="mailto:soomroumair513@gmail.com"
+                class="social-icon"
+                aria-label="Email"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+
+              <!-- Facebook -->
+              <a
+                href="https://www.facebook.com/umairahmed.soomro.39/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+
+              <!-- YouTube -->
+              <a
+                href="https://www.youtube.com/@umairsoomro"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="YouTube"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+
+              <!-- X (Twitter) -->
+              <a
+                href="https://x.com/umairahmedsoom1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="X"
+              >
+                <i class="fab fa-x-twitter"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- ===================================
+                    Quick Links
+            ==================================== -->
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5 class="footer-title">Quick Links</h5>
+
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+
+              <li><a href="#about">About</a></li>
+
+              <li><a href="#prediction">Prediction</a></li>
+
+              <li><a href="#model">Model</a></li>
+            </ul>
+          </div>
+
+          <!-- ===================================
+                    Project Details
+            ==================================== -->
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 class="footer-title">Project Details</h5>
+
+            <ul class="footer-links">
+              <li>
+                <i class="fa-solid fa-brain me-2"></i>
+
+                XGBoost Regressor
+              </li>
+
+              <li>
+                <i class="fa-solid fa-chart-line me-2"></i>
+
+                Machine Learning
+              </li>
+
+              <li>
+                <i class="fa-solid fa-database me-2"></i>
+
+                Seoul Bike Dataset
+              </li>
+
+              <li>
+                <i class="fa-solid fa-code me-2"></i>
+
+                Flask + Bootstrap
+              </li>
+            </ul>
+          </div>
+
+          <!-- ===================================
+                    Contact
+            ==================================== -->
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 class="footer-title">Contact</h5>
+
+            <ul class="footer-links">
+              <li>
+                <i class="fa-solid fa-user me-2"></i>
+
+                Umair Ahmed
+              </li>
+
+              <li>
+                <i class="fa-solid fa-envelope me-2"></i>
+
+                soomroumair513@gmail.com
+              </li>
+
+              <li>
+                <i class="fa-solid fa-location-dot me-2"></i>
+
+                Pakistan
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <!-- Copyright -->
+
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">
+              © 2026 Seoul Bike Rental Prediction. All Rights Reserved.
+            </p>
+          </div>
+
+          <div class="col-md-6 text-md-end">
+            <p class="copyright">
+              Developed with ❤️ by <strong>Umair Ahmed</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

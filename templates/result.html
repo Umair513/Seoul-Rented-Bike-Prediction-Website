@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Prediction Result | Seoul Bike Predictor</title>
+
+    <!-- Google Font -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="result-page">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="result-card">
+              <!-- Success Icon -->
+
+              <div class="text-center">
+                <div class="success-circle">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <h5 class="success-text">Prediction Completed Successfully</h5>
+              </div>
+
+              <hr />
+
+              <!-- Prediction -->
+
+              <div class="prediction-box text-center">
+                <h2>Estimated Bike Rental Demand</h2>
+
+                <h1 class="prediction-value">🚲 {{ prediction }}</h1>
+
+                <p>Expected Number of Rented Bikes</p>
+              </div>
+
+              <hr />
+
+              <!-- Summary -->
+
+              <div class="row">
+                <div class="col-md-6">
+                  <h4 class="summary-title">Weather Information</h4>
+
+                  <table class="table table-borderless">
+                    <tr>
+                      <td>🌡 Temperature</td>
+
+                      <td>{{ temperature }} °C</td>
+                    </tr>
+
+                    <tr>
+                      <td>💧 Humidity</td>
+
+                      <td>{{ humidity }} %</td>
+                    </tr>
+
+                    <tr>
+                      <td>🌬 Wind Speed</td>
+
+                      <td>{{ wind_speed }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>☀ Solar Radiation</td>
+
+                      <td>{{ solar_radiation }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>🌧 Rainfall</td>
+
+                      <td>{{ rainfall }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>❄ Snowfall</td>
+
+                      <td>{{ snowfall }}</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="col-md-6">
+                  <h4 class="summary-title">Calendar Information</h4>
+
+                  <table class="table table-borderless">
+                    <tr>
+                      <td>🕒 Hour</td>
+
+                      <td>{{ hour }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>🍂 Season</td>
+
+                      <td>{{ season }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>🎉 Holiday</td>
+
+                      <td>{{ holiday }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>🚴 Functioning Day</td>
+
+                      <td>{{ functioning_day }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>📅 Month</td>
+
+                      <td>{{ month }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>📆 Day</td>
+
+                      <td>{{ day }}</td>
+                    </tr>
+
+                    <tr>
+                      <td>🗓 Weekday</td>
+
+                      <td>{{ weekday }}</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+
+              <hr />
+
+              <!-- Model Information -->
+
+              <div class="row text-center">
+                <div class="col-md-4">
+                  <div class="info-card">
+                    <i class="fa-solid fa-brain"></i>
+
+                    <h5>Algorithm</h5>
+
+                    <p>XGBoost Regressor</p>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="info-card">
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <h5>Prediction Time</h5>
+
+                    <p>&lt; 1 Second</p>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="info-card">
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h5>Status</h5>
+
+                    <p>Prediction Successful</p>
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+
+              <!-- Buttons -->
+
+              <div class="text-center mt-4">
+                <a href="/" class="btn predict-btn me-3">
+                  <i class="fa-solid fa-rotate-left me-2"></i>
+
+                  Predict Again
+                </a>
+
+                <a href="/" class="btn reset-btn">
+                  <i class="fa-solid fa-house me-2"></i>
+
+                  Home
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
